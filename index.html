@@ -35,8 +35,7 @@
         <li><a href="#">BOOK TRIP</a></li>
       </ul>
       <div class="nav__btns">
-        <button class="btn">BOOK TRIP</button>
-      </div>
+<button class="btn" id="bookTripBtn">BOOK TRIP</button>      </div>
     </nav>
 
     <header id="home">
@@ -45,7 +44,9 @@
           <p>ELEVATE YOUR TRAVEL JOURNEY</p>
           <h1>Experience The Magic Of Flight!</h1>
           <div class="header__btns">
-            <button class="btn">Book A Trip Now</button>
+            <button class="btn" id="bookTripBtnHero">
+  Book A Trip Now
+</button>
             <a href="#">
               <span><i class="ri-play-circle-fill"></i></span>
             </a>
@@ -184,10 +185,10 @@
           enriching.
         </p>
         <div class="showcase__btn">
-          <button class="btn">
-            Book A Flight Now
-            <span><i class="ri-arrow-right-line"></i></span>
-          </button>
+         <button class="btn" id="bookFlightBtn">
+  Book A Flight Now
+  <span><i class="ri-arrow-right-line"></i></span>
+</button>
         </div>
       </div>
     </section>
@@ -427,6 +428,135 @@
         Copyright © 2026 Web Design Learning. All rights reserved.
       </div>
     </footer>
+
+<!-- BOOKING FORM MODAL -->
+<div class="booking-overlay" id="bookingModal">
+
+  <div class="booking-modal">
+
+    <button type="button" class="close-btn" id="closeModal">
+      &times;
+    </button>
+
+    <h2 id="formTitle">Book Your Trip</h2>
+    <p id="formDescription">Plan your next adventure with us!</p>
+
+    <!-- TRIP BOOKING FORM -->
+    <form id="tripForm" class="booking-form">
+
+      <div class="booking-field">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="Enter phone number"
+          pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Destination</label>
+        <input type="text" name="destination"
+          placeholder="Enter your destination" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Travel Date</label>
+        <input type="date" name="travelDate" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Number of Travelers</label>
+        <input type="number" name="travelers" min="1" max="20"
+          value="1" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Message</label>
+        <textarea name="message" placeholder="Your message"></textarea>
+      </div>
+
+      <button type="submit" class="btn submit-btn">
+        Confirm Trip Booking
+      </button>
+
+    </form>
+
+
+    <!-- FLIGHT BOOKING FORM -->
+    <form id="flightForm" class="booking-form" hidden>
+
+      <div class="booking-field">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="booking-field">
+        <label>From</label>
+        <input type="text" name="from" placeholder="Departure city" required>
+      </div>
+
+      <div class="booking-field">
+        <label>To</label>
+        <input type="text" name="to" placeholder="Destination city" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Journey Type</label>
+        <select name="journeyType" id="journeyType">
+          <option value="One Way">One Way</option>
+          <option value="Round Trip">Round Trip</option>
+        </select>
+      </div>
+
+      <div class="booking-field">
+        <label>Departure Date</label>
+        <input type="date" name="departureDate" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Return Date</label>
+        <input type="date" name="returnDate" id="returnDate" disabled>
+      </div>
+
+      <div class="booking-field">
+        <label>Passengers</label>
+        <input type="number" name="passengers" min="1"
+          max="9" value="1" required>
+      </div>
+
+      <div class="booking-field">
+        <label>Travel Class</label>
+        <select name="travelClass">
+          <option value="Economy">Economy</option>
+          <option value="Premium Economy">Premium Economy</option>
+          <option value="Business">Business</option>
+          <option value="First Class">First Class</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn submit-btn">
+        Search Flights
+      </button>
+
+    </form>
+
+    <p id="successMessage"></p>
+
+  </div>
+</div>
+
 
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
